@@ -26,24 +26,25 @@ def checkWords(guess, dailyWord):
             print(guess[i] + " is not in the word")
             incorrectLetters.append(guess[i])
     return correctLetters, incorrectLetters
-# Iterates over each letter, checks if letter in the guess is in the word,
-# in the same position or not in the word, and prints result
+# Iterates over each letter, checks if the letter is in the correct place, will increment a counter if true
+# then checks if its in the same position or not in the word, and prints the result
 # Returns the number of correct letters and array of incorrect letters 
 
 def replay(answers):
     replay = input("Replay? y/n: ")
     while (replay not in yesList) and (replay not in noList):
         replay = input("Replay? y/n: ")
-        # Ensure user can only respond with a y or n statement
+        # Ensure user can only respond with a valid y or n statement
     if replay in yesList:
         print("Selecting new word...")
         newWord = chooseWord(answers)
         replayChoice = True
         return replayChoice, newWord
-        # Selects a new word for next round
+        # Selects a new word for next round, and returns it along with the choice
     else:
         replayChoice = False
-        return replayChoice, "none"
+        return replayChoice, "empty"
+        # If replay isnt chosen returns the choice and a filler new word
 
 def chooseWord(answers):
     dailyWord = ""
@@ -65,9 +66,10 @@ with open("answers.txt", "r") as answerlist:
         answers.append(line.strip())
         
 dailyWord = chooseWord(answers)
+#Uses function to choose random word from the answers lists as the daily word
 
 
-# Opens words and answers file to create list of accepted guesses, and answers 
+# Opens words and answers txt.file to create list of accepted guesses, and answers 
 
 dailyWord = chooseWord(answers)
 # Chooses a random word as the answer before starting the game
@@ -99,11 +101,15 @@ while attempts > -1:
             
         correctLetters, incorrectLetters_guess = checkWords(guess, dailyWord)
         incorrectLetters = list(set(incorrectLetters + incorrectLetters_guess))
+        #Calls the check word functions and get the number of correct letters
+        #Creates a list of incorrect letters by combining the current list with the list returned by the function
         
         if correctLetters == 5:
             print("You Win!, the correct word was: " + dailyWord)
             score += 1
             print("Current Score: " + str(score))
+            #If the users has guessed all letter correctly the game is won
+            # Print win statement and increments score by 1 
             
             choice, newWord = replay(answers)
             if choice == True:
@@ -112,8 +118,7 @@ while attempts > -1:
                 incorrectLetters = []
             else:
                 attempts = -2
-            # If checkWords function returns 5, prints that game is won, and player given option to replay
-            # Increase score by 1 for each won game
+            #Gives user option to replay, and resets game varibles if accepted, else will set attempts to -2 to end the main game loop
                 
         else:
             attempts = attempts - 1
