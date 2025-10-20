@@ -1,0 +1,3 @@
+Small Note: Ai used once at line 35 to find a bug where a OR condtional was used instead of a AND in line 35:
+( while (replay not in yesList) and (replay not in noList):)
+AI has not been used to write any of the code in the script only to assist with debugging
